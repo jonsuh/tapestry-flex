@@ -7,11 +7,14 @@
     "jsx": "react-jsx",
     "strict": true,
     "skipLibCheck": true,
+    "types": ["node"],
     "noEmit": true,
     "isolatedModules": true,
     "allowSyntheticDefaultImports": true,
     "paths": {
-      "stylesheets/*": ["./app/javascript/stylesheets/*"]
+      "@stylesheets/*": ["./app/javascript/stylesheets/*"],
+      "@components/*": ["./app/javascript/components/*"],
+      "@utils/*": ["./app/javascript/utils/*"]
     }
   },
   "include": ["app/javascript"]

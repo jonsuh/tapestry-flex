@@ -1,0 +1,247 @@
+
+  .flex-direction--row {
+    flex-direction: row;
+  }
+  .flex-direction--column {
+    flex-direction: column;
+  }
+  .flex-direction--row-reverse {
+    flex-direction: row-reverse;
+  }
+  .flex-direction--column-reverse {
+    flex-direction: column-reverse;
+  }
+  .flex-align--stretch {
+    align-items: stretch;
+  }
+  .flex-align--start {
+    align-items: flex-start;
+  }
+  .flex-align--center {
+    align-items: center;
+  }
+  .flex-align--end {
+    align-items: flex-end;
+  }
+  .flex-align--baseline {
+    align-items: baseline;
+  }
+  .flex-justify--start {
+    justify-content: flex-start;
+  }
+  .flex-justify--center {
+    justify-content: center;
+  }
+  .flex-justify--end {
+    justify-content: flex-end;
+  }
+  .flex-justify--between {
+    justify-content: space-between;
+  }
+  .flex-justify--around {
+    justify-content: space-around;
+  }
+  .flex-justify--evenly {
+    justify-content: space-evenly;
+  }
+  .flex-gap--0 {
+    gap: 0;
+  }
+  .flex-gap--1 {
+    gap: 0.5rem;
+  }
+  .flex-gap--2 {
+    gap: 1rem;
+  }
+  .flex-gap--3 {
+    gap: 1.5rem;
+  }
+  .flex-gap--4 {
+    gap: 2rem;
+  }
+@media (min-width: 600px) {
+  .flex-direction--row\@sm {
+    flex-direction: row;
+  }
+  .flex-direction--column\@sm {
+    flex-direction: column;
+  }
+  .flex-direction--row-reverse\@sm {
+    flex-direction: row-reverse;
+  }
+  .flex-direction--column-reverse\@sm {
+    flex-direction: column-reverse;
+  }
+  .flex-align--stretch\@sm {
+    align-items: stretch;
+  }
+  .flex-align--start\@sm {
+    align-items: flex-start;
+  }
+  .flex-align--center\@sm {
+    align-items: center;
+  }
+  .flex-align--end\@sm {
+    align-items: flex-end;
+  }
+  .flex-align--baseline\@sm {
+    align-items: baseline;
+  }
+  .flex-justify--start\@sm {
+    justify-content: flex-start;
+  }
+  .flex-justify--center\@sm {
+    justify-content: center;
+  }
+  .flex-justify--end\@sm {
+    justify-content: flex-end;
+  }
+  .flex-justify--between\@sm {
+    justify-content: space-between;
+  }
+  .flex-justify--around\@sm {
+    justify-content: space-around;
+  }
+  .flex-justify--evenly\@sm {
+    justify-content: space-evenly;
+  }
+  .flex-gap--0\@sm {
+    gap: 0;
+  }
+  .flex-gap--1\@sm {
+    gap: 0.5rem;
+  }
+  .flex-gap--2\@sm {
+    gap: 1rem;
+  }
+  .flex-gap--3\@sm {
+    gap: 1.5rem;
+  }
+  .flex-gap--4\@sm {
+    gap: 2rem;
+  }
+}
+@media (min-width: 720px) {
+  .flex-direction--row\@md {
+    flex-direction: row;
+  }
+  .flex-direction--column\@md {
+    flex-direction: column;
+  }
+  .flex-direction--row-reverse\@md {
+    flex-direction: row-reverse;
+  }
+  .flex-direction--column-reverse\@md {
+    flex-direction: column-reverse;
+  }
+  .flex-align--stretch\@md {
+    align-items: stretch;
+  }
+  .flex-align--start\@md {
+    align-items: flex-start;
+  }
+  .flex-align--center\@md {
+    align-items: center;
+  }
+  .flex-align--end\@md {
+    align-items: flex-end;
+  }
+  .flex-align--baseline\@md {
+    align-items: baseline;
+  }
+  .flex-justify--start\@md {
+    justify-content: flex-start;
+  }
+  .flex-justify--center\@md {
+    justify-content: center;
+  }
+  .flex-justify--end\@md {
+    justify-content: flex-end;
+  }
+  .flex-justify--between\@md {
+    justify-content: space-between;
+  }
+  .flex-justify--around\@md {
+    justify-content: space-around;
+  }
+  .flex-justify--evenly\@md {
+    justify-content: space-evenly;
+  }
+  .flex-gap--0\@md {
+    gap: 0;
+  }
+  .flex-gap--1\@md {
+    gap: 0.5rem;
+  }
+  .flex-gap--2\@md {
+    gap: 1rem;
+  }
+  .flex-gap--3\@md {
+    gap: 1.5rem;
+  }
+  .flex-gap--4\@md {
+    gap: 2rem;
+  }
+}
+@media (min-width: 960px) {
+  .flex-direction--row\@lg {
+    flex-direction: row;
+  }
+  .flex-direction--column\@lg {
+    flex-direction: column;
+  }
+  .flex-direction--row-reverse\@lg {
+    flex-direction: row-reverse;
+  }
+  .flex-direction--column-reverse\@lg {
+    flex-direction: column-reverse;
+  }
+  .flex-align--stretch\@lg {
+    align-items: stretch;
+  }
+  .flex-align--start\@lg {
+    align-items: flex-start;
+  }
+  .flex-align--center\@lg {
+    align-items: center;
+  }
+  .flex-align--end\@lg {
+    align-items: flex-end;
+  }
+  .flex-align--baseline\@lg {
+    align-items: baseline;
+  }
+  .flex-justify--start\@lg {
+    justify-content: flex-start;
+  }
+  .flex-justify--center\@lg {
+    justify-content: center;
+  }
+  .flex-justify--end\@lg {
+    justify-content: flex-end;
+  }
+  .flex-justify--between\@lg {
+    justify-content: space-between;
+  }
+  .flex-justify--around\@lg {
+    justify-content: space-around;
+  }
+  .flex-justify--evenly\@lg {
+    justify-content: space-evenly;
+  }
+  .flex-gap--0\@lg {
+    gap: 0;
+  }
+  .flex-gap--1\@lg {
+    gap: 0.5rem;
+  }
+  .flex-gap--2\@lg {
+    gap: 1rem;
+  }
+  .flex-gap--3\@lg {
+    gap: 1.5rem;
+  }
+  .flex-gap--4\@lg {
+    gap: 2rem;
+  }
+}

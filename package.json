@@ -7,7 +7,7 @@
     "lint:fix": "eslint \"app/javascript/**/*.{js,ts,tsx}\" \"scripts/**/*.js\" \"*.{js,ts}\" --fix",
     "format": "prettier --write \"app/javascript/**/*.{js,ts,tsx}\" \"scripts/**/*.js\" \"*.{js,ts}\"",
     "format:check": "prettier --check \"app/javascript/**/*.{js,ts,tsx}\" \"scripts/**/*.js\" \"*.{js,ts}\"",
-    "build:css": "node scripts/build-css.js"
+    "build:css": "node --experimental-strip-types scripts/build-css.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

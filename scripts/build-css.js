@@ -4,7 +4,7 @@ import { fileURLToPath } from "url"
 import postcss from "postcss"
 import * as sass from "sass"
 import responsive from "../postcss-responsive.js"
-import breakpoints from "../app/javascript/tokens/breakpoints.js"
+import breakpoints from "../app/javascript/tokens/breakpoints.ts"
 
 const EXCLUDE = new Set(["application.scss"])
 

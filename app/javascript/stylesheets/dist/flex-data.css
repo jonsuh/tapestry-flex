@@ -1,0 +1,247 @@
+
+  .flex[data-direction=row] {
+    flex-direction: row;
+  }
+  .flex[data-direction=column] {
+    flex-direction: column;
+  }
+  .flex[data-direction=row-reverse] {
+    flex-direction: row-reverse;
+  }
+  .flex[data-direction=column-reverse] {
+    flex-direction: column-reverse;
+  }
+  .flex[data-align=stretch] {
+    align-items: stretch;
+  }
+  .flex[data-align=start] {
+    align-items: flex-start;
+  }
+  .flex[data-align=center] {
+    align-items: center;
+  }
+  .flex[data-align=end] {
+    align-items: flex-end;
+  }
+  .flex[data-align=baseline] {
+    align-items: baseline;
+  }
+  .flex[data-justify=start] {
+    justify-content: flex-start;
+  }
+  .flex[data-justify=center] {
+    justify-content: center;
+  }
+  .flex[data-justify=end] {
+    justify-content: flex-end;
+  }
+  .flex[data-justify=between] {
+    justify-content: space-between;
+  }
+  .flex[data-justify=around] {
+    justify-content: space-around;
+  }
+  .flex[data-justify=evenly] {
+    justify-content: space-evenly;
+  }
+  .flex[data-gap="0"] {
+    gap: 0;
+  }
+  .flex[data-gap="1"] {
+    gap: 0.5rem;
+  }
+  .flex[data-gap="2"] {
+    gap: 1rem;
+  }
+  .flex[data-gap="3"] {
+    gap: 1.5rem;
+  }
+  .flex[data-gap="4"] {
+    gap: 2rem;
+  }
+@media (min-width: 600px) {
+  .flex[data-direction-sm=row] {
+    flex-direction: row;
+  }
+  .flex[data-direction-sm=column] {
+    flex-direction: column;
+  }
+  .flex[data-direction-sm=row-reverse] {
+    flex-direction: row-reverse;
+  }
+  .flex[data-direction-sm=column-reverse] {
+    flex-direction: column-reverse;
+  }
+  .flex[data-align-sm=stretch] {
+    align-items: stretch;
+  }
+  .flex[data-align-sm=start] {
+    align-items: flex-start;
+  }
+  .flex[data-align-sm=center] {
+    align-items: center;
+  }
+  .flex[data-align-sm=end] {
+    align-items: flex-end;
+  }
+  .flex[data-align-sm=baseline] {
+    align-items: baseline;
+  }
+  .flex[data-justify-sm=start] {
+    justify-content: flex-start;
+  }
+  .flex[data-justify-sm=center] {
+    justify-content: center;
+  }
+  .flex[data-justify-sm=end] {
+    justify-content: flex-end;
+  }
+  .flex[data-justify-sm=between] {
+    justify-content: space-between;
+  }
+  .flex[data-justify-sm=around] {
+    justify-content: space-around;
+  }
+  .flex[data-justify-sm=evenly] {
+    justify-content: space-evenly;
+  }
+  .flex[data-gap-sm="0"] {
+    gap: 0;
+  }
+  .flex[data-gap-sm="1"] {
+    gap: 0.5rem;
+  }
+  .flex[data-gap-sm="2"] {
+    gap: 1rem;
+  }
+  .flex[data-gap-sm="3"] {
+    gap: 1.5rem;
+  }
+  .flex[data-gap-sm="4"] {
+    gap: 2rem;
+  }
+}
+@media (min-width: 720px) {
+  .flex[data-direction-md=row] {
+    flex-direction: row;
+  }
+  .flex[data-direction-md=column] {
+    flex-direction: column;
+  }
+  .flex[data-direction-md=row-reverse] {
+    flex-direction: row-reverse;
+  }
+  .flex[data-direction-md=column-reverse] {
+    flex-direction: column-reverse;
+  }
+  .flex[data-align-md=stretch] {
+    align-items: stretch;
+  }
+  .flex[data-align-md=start] {
+    align-items: flex-start;
+  }
+  .flex[data-align-md=center] {
+    align-items: center;
+  }
+  .flex[data-align-md=end] {
+    align-items: flex-end;
+  }
+  .flex[data-align-md=baseline] {
+    align-items: baseline;
+  }
+  .flex[data-justify-md=start] {
+    justify-content: flex-start;
+  }
+  .flex[data-justify-md=center] {
+    justify-content: center;
+  }
+  .flex[data-justify-md=end] {
+    justify-content: flex-end;
+  }
+  .flex[data-justify-md=between] {
+    justify-content: space-between;
+  }
+  .flex[data-justify-md=around] {
+    justify-content: space-around;
+  }
+  .flex[data-justify-md=evenly] {
+    justify-content: space-evenly;
+  }
+  .flex[data-gap-md="0"] {
+    gap: 0;
+  }
+  .flex[data-gap-md="1"] {
+    gap: 0.5rem;
+  }
+  .flex[data-gap-md="2"] {
+    gap: 1rem;
+  }
+  .flex[data-gap-md="3"] {
+    gap: 1.5rem;
+  }
+  .flex[data-gap-md="4"] {
+    gap: 2rem;
+  }
+}
+@media (min-width: 960px) {
+  .flex[data-direction-lg=row] {
+    flex-direction: row;
+  }
+  .flex[data-direction-lg=column] {
+    flex-direction: column;
+  }
+  .flex[data-direction-lg=row-reverse] {
+    flex-direction: row-reverse;
+  }
+  .flex[data-direction-lg=column-reverse] {
+    flex-direction: column-reverse;
+  }
+  .flex[data-align-lg=stretch] {
+    align-items: stretch;
+  }
+  .flex[data-align-lg=start] {
+    align-items: flex-start;
+  }
+  .flex[data-align-lg=center] {
+    align-items: center;
+  }
+  .flex[data-align-lg=end] {
+    align-items: flex-end;
+  }
+  .flex[data-align-lg=baseline] {
+    align-items: baseline;
+  }
+  .flex[data-justify-lg=start] {
+    justify-content: flex-start;
+  }
+  .flex[data-justify-lg=center] {
+    justify-content: center;
+  }
+  .flex[data-justify-lg=end] {
+    justify-content: flex-end;
+  }
+  .flex[data-justify-lg=between] {
+    justify-content: space-between;
+  }
+  .flex[data-justify-lg=around] {
+    justify-content: space-around;
+  }
+  .flex[data-justify-lg=evenly] {
+    justify-content: space-evenly;
+  }
+  .flex[data-gap-lg="0"] {
+    gap: 0;
+  }
+  .flex[data-gap-lg="1"] {
+    gap: 0.5rem;
+  }
+  .flex[data-gap-lg="2"] {
+    gap: 1rem;
+  }
+  .flex[data-gap-lg="3"] {
+    gap: 1.5rem;
+  }
+  .flex[data-gap-lg="4"] {
+    gap: 2rem;
+  }
+}

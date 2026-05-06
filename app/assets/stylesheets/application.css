@@ -8,3 +8,41 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --ground-background-color: light-dark(#fff, #121212);
+  --font-color--heading: light-dark(#1f1f1f, #f0f0f0);
+  --font-color: light-dark(#3d3d3d, #c1c1c1);
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--font-color);
+  background-color: var(--ground-background-color);
+  margin: 0;
+  padding: 2rem;
+}
+
+h1, h2 {
+  color: var(--font-color--heading);
+}
+
+.flex {
+  background: light-dark(#f2f3f4, #1f1f1f);
+  border-radius: 0.25rem;
+}
+
+.flex:has(div[style*="display: contents"]) > div > div,
+.flex:not(:has(div[style*="display: contents"])) > div {
+  background: light-dark(plum, rebeccapurple);
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+}

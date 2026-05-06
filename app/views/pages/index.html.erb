@@ -1,22 +1,25 @@
 <h1>tapestry-flex</h1>
 
 <section>
+  <h2>Global CSS</h2>
+  <p>Global CSS lives in <code>app/assets/stylesheets/application.css</code> and is served through Propshaft.</p>
+</section>
+
+<section>
   <h2>Global SCSS</h2>
-  <p>This paragraph is styled by <code>application.scss</code> imported through Vite.</p>
+  <p>Global SCSS lives in <code>app/javascript/stylesheets/application.scss</code> and is imported through Vite.</p>
 </section>
 
 <section>
   <h2>ViewComponent</h2>
-  <%= render CardComponent.new(title: "Hello from ViewComponent") do %>
-    This card body comes from an ERB slot. The component is a <code>ViewComponent::Base</code>.
+  <%= render FlexComponent.new do %>
+    This content comes from an ERB slot rendered by <code>app/components/flex_component.rb</code>.
   <% end %>
 </section>
 
 <section>
   <h2>React + CSS Modules</h2>
-  <p>Props passed from Rails using camelCase keys:</p>
-  <div
-    data-react-component="Counter"
-    data-react-props="<%= { initialCount: 5, label: "Items" }.to_json %>"
-  ></div>
+  <div data-react-component="Flex">
+    This content is passed as children to <code>app/javascript/components/Flex.tsx</code>.
+  </div>
 </section>

@@ -8,6 +8,15 @@ export function mountReact(registry: Registry) {
     const name = el.dataset.reactComponent!
     const props = el.dataset.reactProps ? JSON.parse(el.dataset.reactProps) : {}
     const Component = registry[name]
-    if (Component) createRoot(el).render(createElement(Component, props))
+    if (!Component) return
+    const innerHTML = el.innerHTML.trim()
+    el.innerHTML = ""
+    const children = innerHTML
+      ? createElement("div", {
+          style: { display: "contents" },
+          dangerouslySetInnerHTML: { __html: innerHTML },
+        })
+      : undefined
+    createRoot(el).render(createElement(Component, props, children))
   })
 }

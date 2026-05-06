@@ -3,6 +3,7 @@ import reactHooks from "eslint-plugin-react-hooks"
 import prettier from "eslint-config-prettier"
 import tseslint from "typescript-eslint"
 import { defineConfig } from "eslint/config"
+import globals from "globals"
 
 export default defineConfig(
   { ignores: ["node_modules"] },
@@ -25,6 +26,12 @@ export default defineConfig(
       ],
       "no-console": "warn",
       "prefer-const": "error",
+    },
+  },
+  {
+    files: ["scripts/**/*.js", "*.js"],
+    languageOptions: {
+      globals: globals.node,
     },
   },
   prettier,

@@ -3,10 +3,11 @@
   "type": "module",
   "scripts": {
     "dev": "bin/dev",
-    "lint": "eslint \"app/javascript/**/*.{ts,tsx}\"",
-    "lint:fix": "eslint \"app/javascript/**/*.{ts,tsx}\" --fix",
-    "format": "prettier --write \"app/javascript/**/*.{ts,tsx}\"",
-    "format:check": "prettier --check \"app/javascript/**/*.{ts,tsx}\""
+    "lint": "eslint \"app/javascript/**/*.{js,ts,tsx}\" \"scripts/**/*.js\" \"*.{js,ts}\"",
+    "lint:fix": "eslint \"app/javascript/**/*.{js,ts,tsx}\" \"scripts/**/*.js\" \"*.{js,ts}\" --fix",
+    "format": "prettier --write \"app/javascript/**/*.{js,ts,tsx}\" \"scripts/**/*.js\" \"*.{js,ts}\"",
+    "format:check": "prettier --check \"app/javascript/**/*.{js,ts,tsx}\" \"scripts/**/*.js\" \"*.{js,ts}\"",
+    "build:css": "node scripts/build-css.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -16,6 +17,7 @@
     "eslint": "^10.3.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.6.0",
     "prettier": "^3.8.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.2",

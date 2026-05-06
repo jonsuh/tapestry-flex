@@ -3,4 +3,6 @@ import "stylesheets/application.scss"
 import { mountReact } from "../utils/mountReact"
 import Counter from "../components/Counter"
 
-mountReact({ Counter })
+const registry = { Counter }
+
+document.addEventListener("turbo:load", () => mountReact(registry))

@@ -35,6 +35,18 @@ h1, h2 {
   color: var(--font-color--heading);
 }
 
+h2 {
+  background-color: var(--ground-background-color);
+  padding-block: 0.5em;
+  margin-block: 0;
+  position: sticky;
+  top: 0;
+}
+
+.section {
+  min-height: 100vh;
+}
+
 .flex {
   background: light-dark(#f2f3f4, #1f1f1f);
   border-radius: 0.25rem;

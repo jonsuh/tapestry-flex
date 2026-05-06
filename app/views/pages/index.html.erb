@@ -1,0 +1,22 @@
+<h1>tapestry-flex</h1>
+
+<section>
+  <h2>Global SCSS</h2>
+  <p>This paragraph is styled by <code>application.scss</code> imported through Vite.</p>
+</section>
+
+<section>
+  <h2>ViewComponent</h2>
+  <%= render CardComponent.new(title: "Hello from ViewComponent") do %>
+    This card body comes from an ERB slot. The component is a <code>ViewComponent::Base</code>.
+  <% end %>
+</section>
+
+<section>
+  <h2>React + CSS Modules</h2>
+  <p>Props passed from Rails using camelCase keys:</p>
+  <div
+    data-react-component="Counter"
+    data-react-props="<%= { initialCount: 5, label: "Items" }.to_json %>"
+  ></div>
+</section>

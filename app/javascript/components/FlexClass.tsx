@@ -1,5 +1,6 @@
 import { clsx } from "clsx"
 import type { HTMLAttributes } from "react"
+import type { Breakpoint } from "../tokens/breakpoints"
 
 const FLEX_DIRECTION_CLASSES = {
   row: {
@@ -113,11 +114,15 @@ type Align = keyof typeof ALIGN_ITEMS_CLASSES
 type Justify = keyof typeof JUSTIFY_CONTENT_CLASSES
 type Gap = keyof typeof GAP_CLASSES
 
-interface FlexClassProps extends HTMLAttributes<HTMLDivElement> {
+interface BaseFlexClassProps {
   direction?: Direction
   align?: Align
   justify?: Justify
   gap?: Gap
+}
+
+interface FlexClassProps extends HTMLAttributes<HTMLDivElement>, BaseFlexClassProps {
+  responsive?: Partial<Record<Breakpoint, BaseFlexClassProps>>
 }
 
 export default function FlexClass({
@@ -125,10 +130,15 @@ export default function FlexClass({
   align,
   justify,
   gap,
+  responsive,
   className,
   children,
   ...rest
 }: FlexClassProps) {
+  const sm = responsive?.sm
+  const md = responsive?.md
+  const lg = responsive?.lg
+
   return (
     <div
       {...rest}
@@ -138,6 +148,18 @@ export default function FlexClass({
         align && ALIGN_ITEMS_CLASSES[align].default,
         justify && JUSTIFY_CONTENT_CLASSES[justify].default,
         gap !== undefined && GAP_CLASSES[gap].default,
+        sm?.direction && FLEX_DIRECTION_CLASSES[sm.direction].sm,
+        sm?.align && ALIGN_ITEMS_CLASSES[sm.align].sm,
+        sm?.justify && JUSTIFY_CONTENT_CLASSES[sm.justify].sm,
+        sm?.gap !== undefined && GAP_CLASSES[sm.gap!].sm,
+        md?.direction && FLEX_DIRECTION_CLASSES[md.direction].md,
+        md?.align && ALIGN_ITEMS_CLASSES[md.align].md,
+        md?.justify && JUSTIFY_CONTENT_CLASSES[md.justify].md,
+        md?.gap !== undefined && GAP_CLASSES[md.gap!].md,
+        lg?.direction && FLEX_DIRECTION_CLASSES[lg.direction].lg,
+        lg?.align && ALIGN_ITEMS_CLASSES[lg.align].lg,
+        lg?.justify && JUSTIFY_CONTENT_CLASSES[lg.justify].lg,
+        lg?.gap !== undefined && GAP_CLASSES[lg.gap!].lg,
         className,
       )}
     >

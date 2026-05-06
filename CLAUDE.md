@@ -27,18 +27,45 @@ bin/dev
 ```
 
 This runs both the Rails server and Vite dev server via `Procfile.dev`:
+
 - `web`: `bin/rails s` → http://localhost:3000
 - `vite`: `bin/vite dev`
+
+## Rails views & components
+
+ERB views live in `app/views/`. The main layout is `app/views/layouts/application.html.erb`, which includes:
+
+- Propshaft-served CSS via `stylesheet_link_tag :app`
+- Vite-served JS via `vite_typescript_tag 'application'`
+- `vite_client_tag` and `vite_react_refresh_tag` for HMR in development
+
+ViewComponent classes live in `app/components/` alongside their `.html.erb` templates. Render them in ERB with `render MyComponent.new(...)`.
 
 ## Frontend
 
 JavaScript lives in `app/javascript/`:
-- `entrypoints/application.ts` — main JS entry
-- `components/` — React components (`.tsx`)
-- `stylesheets/` — Sass stylesheets
-- `utils/mountReact.tsx` — utility for mounting React components into the Rails view layer
 
-React components are mounted into ERB views using `mountReact`. ViewComponent (Ruby) handles server-rendered component logic in `app/components/`.
+- `entrypoints/application.ts` — main JS entry; registers React components and calls `mountReact` on `turbo:load`
+- `components/` — React components (`.tsx`) with co-located CSS Modules (`.module.css`)
+- `stylesheets/` — Sass stylesheets (imported through Vite)
+- `utils/mountReact.tsx` — mounts React components into ERB via `data-react-component` / `data-react-props` attributes
+
+### Mounting a React component in ERB
+
+1. Add the component to the registry in `entrypoints/application.ts`
+2. In ERB, render a container with the attributes:
+
+```erb
+<div data-react-component="MyComponent" data-react-props="<%= { foo: 'bar' }.to_json %>"></div>
+```
+
+Inner HTML of the container is passed as `children` to the React component.
+
+### CSS
+
+- **Global CSS** — `app/assets/stylesheets/application.css`, served by Propshaft
+- **Global SCSS** — `app/javascript/stylesheets/application.scss`, bundled by Vite
+- **Component styles** — CSS Modules (`.module.css` or `.module.scss`) co-located with the component file
 
 ## Tests
 
@@ -46,8 +73,19 @@ React components are mounted into ERB views using `mountReact`. ViewComponent (R
 bin/rails test
 ```
 
-## Linting
+## Linting & Formatting
+
+Ruby:
 
 ```sh
 bundle exec rubocop
+```
+
+JavaScript/TypeScript:
+
+```sh
+npm run lint
+npm run lint:fix
+npm run format
+npm run format:check
 ```

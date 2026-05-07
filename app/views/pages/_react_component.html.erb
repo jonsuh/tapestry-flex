@@ -9,13 +9,27 @@
   </div>
 </section>
 
+
 <section>
-  <h3><code>direction="row" align="center" gap={2}</code></h3>
+  <h3><code>justify="between"</code></h3>
   <div
     data-react-component="<%= component %>"
     data-react-props='{
-      "direction": "row",
-      "align": "center",
+      "justify": "between"
+    }'
+  >
+    <div>Item A</div>
+    <div>Item B</div>
+    <div>Item C</div>
+  </div>
+</section>
+
+<section>
+  <h3><code>direction="column" gap={2}</code></h3>
+  <div
+    data-react-component="<%= component %>"
+    data-react-props='{
+      "direction": "column",
       "gap": 2
     }'
   >
@@ -26,44 +40,25 @@
 </section>
 
 <section>
-  <h3><code>direction="column" gap={1}</code></h3>
-  <div
-    data-react-component="<%= component %>"
-    data-react-props='{
-      "direction": "column",
-      "gap": 1
-    }'
-  >
-    <div>Item A</div>
-    <div>Item B</div>
-    <div>Item C</div>
-  </div>
-</section>
-
-<section>
-  <h3><code>justify="between" gap={3}</code></h3>
-  <div
-    data-react-component="<%= component %>"
-    data-react-props='{
-      "justify": "between",
-      "gap": 3
-    }'
-  >
-    <div>Item A</div>
-    <div>Item B</div>
-    <div>Item C</div>
-  </div>
-</section>
-
-<section>
-  <h3><code>direction="column" gap={1} responsive={{ sm: { direction: "row", align: "center", gap: 2 } }}</code></h3>
+  <h3><pre>direction="column" gap={1}
+responsive={{
+  sm: {
+    direction: "row",
+    justify: "center",
+    gap: 3
+  }
+}}</pre></h3>
   <div
     data-react-component="<%= component %>"
     data-react-props='{
       "direction": "column",
       "gap": 1,
       "responsive": {
-        "sm": { "direction": "row", "align": "center", "gap": 2 }
+        "sm": {
+          "direction": "row",
+          "justify": "center",
+          "gap": 3
+        }
       }
     }'
   >
@@ -74,14 +69,24 @@
 </section>
 
 <section>
-  <h3><code>justify="between" responsive={{ sm: { justify: "center", gap: 3 }, lg: { justify: "end" } }}</code></h3>
+  <h3><pre>justify="between"
+responsive={{
+  sm: {
+    justify: "center",
+    gap: 2
+  },
+  lg: {
+    justify: "end",
+    gap: 4
+  }
+}}</pre></h3>
   <div
     data-react-component="<%= component %>"
     data-react-props='{
       "justify": "between",
       "responsive": {
-        "sm": { "justify": "center", "gap": 3 },
-        "lg": { "justify": "end" }
+        "sm": { "justify": "center", "gap": 2 },
+        "lg": { "justify": "end", "gap": 4 }
       }
     }'
   >

@@ -1,25 +1,37 @@
-<h1>tapestry-flex</h1>
+<h1>Flex</h1>
 
 <section>
-  <h2>Global CSS</h2>
-  <p>Global CSS lives in <code>app/assets/stylesheets/application.css</code> and is served through Propshaft.</p>
+  <p>Support for:</p>
+  <ul>
+    <li>Global CSS in <code>app/assets/stylesheets/application.css</code> and is served through Propshaft.</li>
+    <li>Global SCSS lives in <code>app/javascript/stylesheets/application.scss</code> and is imported through Vite.</li>
+    <li>Rendering <code>ViewComponent</code> via <code>&lt;%= render ViewComponent.new do %&gt;content&lt;% end %&gt;</code> that lives in <code>app/components/view_component.rb</code>.</li>
+    <li>Mounting <code>React</code> components via <code>&lt;div data-react-component="ReactComponent"&gt;content&lt;div&gt;</code> that lives in <code>app/javascript/components/ReactComponent.tsx</code>.</li>
+    <li>CSS Modules for <code>React</code> components via <code>ReactComponent.module.css</code> co-located with the component.</li>
+  </ul>
+  <p>Examples:</p>
+  <ul>
+    <li><a href="#FlexClass_React">FlexClass React Component</a></li>
+    <li><a href="#FlexClass_ViewComponent">FlexClass ViewComponent</a></li>
+    <li><a href="#FlexData_React">FlexData React Component</a></li>
+    <li><a href="#FlexData_ViewComponent">FlexData ViewComponent</a></li>
+  </ul>
 </section>
 
-<section>
-  <h2>Global SCSS</h2>
-  <p>Global SCSS lives in <code>app/javascript/stylesheets/application.scss</code> and is imported through Vite.</p>
+<hr>
+
+<section class="section">
+  <%= render "react_component", component: "FlexClass" %>
 </section>
 
-<section>
-  <h2>ViewComponent</h2>
-  <%= render FlexComponent.new do %>
-    This content comes from an ERB slot rendered by <code>app/components/flex_component.rb</code>.
-  <% end %>
+<section class="section">
+  <%= render "view_component", component: FlexClass %>
 </section>
 
-<section>
-  <h2>React + CSS Modules</h2>
-  <div data-react-component="Flex">
-    This content is passed as children to <code>app/javascript/components/Flex.tsx</code>.
-  </div>
+<section class="section">
+  <%= render "react_component", component: "FlexData" %>
+</section>
+
+<section class="section">
+  <%= render "view_component", component: FlexData %>
 </section>

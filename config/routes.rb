@@ -11,5 +11,4 @@ Rails.application.routes.draw do
 
   mount ActionCable.server => "/cable"
   root "pages#index"
-  get "flex" => "pages#flex"
 end

@@ -1,0 +1,69 @@
+<h2 id="<%= component.name %>_ViewComponent"><%= component.name %> ViewComponent</h2>
+
+<section>
+  <h3><code>Default</code></h3>
+  <%= render component.new do %>
+    <div>Item A</div>
+    <div>Item B</div>
+    <div>Item C</div>
+  <% end %>
+</section>
+
+<section>
+  <h3><code>justify: "between"</code></h3>
+  <%= render component.new(justify: "between") do %>
+    <div>Item A</div>
+    <div>Item B</div>
+    <div>Item C</div>
+  <% end %>
+</section>
+
+<section>
+  <h3><code>direction: "column", gap: 2</code></h3>
+  <%= render component.new(direction: "column", gap: 2) do %>
+    <div>Item A</div>
+    <div>Item B</div>
+    <div>Item C</div>
+  <% end %>
+</section>
+
+<section>
+  <h3><pre>direction: "column", gap: 1,
+responsive: {
+  sm: {
+    direction: "row",
+    justify: "center",
+    gap: 3
+  }
+}</pre></h3>
+  <%= render component.new(
+    direction: "column",
+    gap: 1,
+    responsive: {
+      sm: { direction: "row", justify: "center", gap: 3 }
+    }
+  ) do %>
+    <div>Item A</div>
+    <div>Item B</div>
+    <div>Item C</div>
+  <% end %>
+</section>
+
+<section>
+  <h3><pre>justify: "between",
+responsive: {
+  sm: { justify: "center", gap: 2 },
+  lg: { justify: "end", gap: 4 }
+}</pre></h3>
+  <%= render component.new(
+    justify: "between",
+    responsive: {
+      sm: { justify: "center", gap: 2 },
+      lg: { justify: "end", gap: 4 }
+    }
+  ) do %>
+    <div>Item A</div>
+    <div>Item B</div>
+    <div>Item C</div>
+  <% end %>
+</section>

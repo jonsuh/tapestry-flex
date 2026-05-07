@@ -17,7 +17,7 @@ A Rails 8 app with a React + Vite frontend. Uses ViewComponent for server-render
 ```sh
 bundle install
 npm install
-bin/rails db:create db:migrate
+bin/rails db:prepare
 ```
 
 ## Running locally
@@ -46,9 +46,17 @@ ViewComponent classes live in `app/components/` alongside their `.html.erb` temp
 JavaScript lives in `app/javascript/`:
 
 - `entrypoints/application.ts` — main JS entry; registers React components and calls `mountReact` on `turbo:load`
-- `components/` — React components (`.tsx`) with co-located CSS Modules (`.module.css`)
+- `components/` — React components (`.tsx`); CSS Modules (`.module.css`) are co-located when needed
+- `examples/` — example React components used on demo pages (registered in `application.ts`)
 - `stylesheets/` — Sass stylesheets (imported through Vite)
+- `tokens/` — shared design tokens (e.g. `breakpoints.ts`, consumed by both TS and the CSS build)
 - `utils/mountReact.tsx` — mounts React components into ERB via `data-react-component` / `data-react-props` attributes
+
+Vite path aliases are configured in `vite.config.ts`:
+
+- `@stylesheets` → `app/javascript/stylesheets`
+- `@components` → `app/javascript/components`
+- `@utils` → `app/javascript/utils`
 
 ### Mounting a React component in ERB
 
@@ -64,8 +72,31 @@ Inner HTML of the container is passed as `children` to the React component.
 ### CSS
 
 - **Global CSS** — `app/assets/stylesheets/application.css`, served by Propshaft
-- **Global SCSS** — `app/javascript/stylesheets/application.scss`, bundled by Vite
+- **Global SCSS** — `app/javascript/stylesheets/application.scss`, bundled by Vite (imports `flex`, `flex-class`, `flex-data`)
 - **Component styles** — CSS Modules (`.module.css` or `.module.scss`) co-located with the component file
+
+### Responsive CSS build pipeline
+
+SCSS files in `app/javascript/stylesheets/` (excluding `application.scss`) are compiled through a custom PostCSS plugin (`postcss-responsive.js`) that expands two custom at-rules using breakpoints from `app/javascript/tokens/breakpoints.ts`:
+
+- `@responsive-class { ... }` — clones each rule into `@media (min-width: ...)` blocks with `\@sm` / `\@md` / `\@lg` suffixed selectors (e.g. `.flex-direction--row@sm`).
+- `@responsive-data { ... }` — clones rules into media queries, rewriting `data-foo=` selectors to `data-foo-sm=` / `-md=` / `-lg=`.
+
+The build is driven by `scripts/build-css.js`, which writes to `app/javascript/stylesheets/dist/`. It runs automatically:
+
+- On Vite `buildStart` and on `.scss` file change (via the `buildCssPlugin` in `vite.config.ts`).
+- Manually via `npm run build:css` (optionally with file paths as args).
+
+The shared breakpoints token (`tokens/breakpoints.ts`) is the single source of truth used by both the PostCSS plugin and the React `FlexClass` / `FlexData` components' `Breakpoint` type.
+
+### Flex components
+
+Two parallel implementations exist as ViewComponent + React pairs, both backed by the responsive CSS build:
+
+- **`FlexClass`** (`app/components/flex_class.rb`, `app/javascript/components/FlexClass.tsx`) — applies utility classes like `flex-direction--row@sm`. Class names are spelled out in full lookup maps; **never built via string interpolation**.
+- **`FlexData`** (`app/components/flex_data.rb`, `app/javascript/components/FlexData.tsx`) — applies `data-direction`, `data-direction-sm`, etc. attributes targeted by attribute selectors in CSS.
+
+Both accept a `responsive: { sm:, md:, lg: }` option for breakpoint-specific overrides.
 
 ## Tests
 
@@ -89,3 +120,11 @@ npm run lint:fix
 npm run format
 npm run format:check
 ```
+
+## Build commands
+
+```sh
+npm run build:css
+```
+
+Recompiles SCSS in `app/javascript/stylesheets/` to `app/javascript/stylesheets/dist/`. Normally runs automatically through Vite — only needed manually if running the build outside `bin/dev`.

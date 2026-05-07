@@ -15,6 +15,7 @@
     <li><a href="#FlexClass_ViewComponent">FlexClass ViewComponent</a></li>
     <li><a href="#FlexData_React">FlexData React Component</a></li>
     <li><a href="#FlexData_ViewComponent">FlexData ViewComponent</a></li>
+    <li><a href="#React_CSS_Modules">React Component + CSS Modules</a></li>
   </ul>
 </section>
 
@@ -34,4 +35,24 @@
 
 <section class="section">
   <%= render "view_component", component: FlexData %>
+</section>
+
+<hr>
+
+<h2 id="React_CSS_Modules">React Component + CSS Modules</h2>
+
+<section class="section">
+  <h3><pre>
+direction="column"
+gap={1}
+responsive={{
+  sm: {
+    direction: "row",
+    justify: "center",
+    gap: 3
+  }
+}}
+className={styles["flex-data-custom"]}
+  </pre></h3>
+  <div data-react-component="FlexDataCSSModules"></div>
 </section>
